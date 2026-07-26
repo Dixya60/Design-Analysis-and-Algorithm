@@ -1,0 +1,58 @@
+#include<stdio.h>
+
+struct Job
+{
+    int id;
+    int deadline;
+    int profit;
+};
+
+int main()
+{
+    int i,n,j;
+
+    printf("Enter number of jobs: ");
+    scanf("%d",&n);
+
+    struct Job job[n], temp;
+
+    printf("Enter Job ID, Deadline, Profit:\n");
+
+    for(i=0;i<n;i++)
+        scanf("%d%d%d",&job[i].id,&job[i].deadline,&job[i].profit);
+
+    for(i=0;i<n;i++)
+        for(j=i+1;j<n;j++)
+            if(job[i].profit < job[j].profit)
+            {
+                temp = job[i];
+                job[i] = job[j];
+                job[j] = temp;
+            }
+
+    int slot[10] = {0};
+    int totalProfit = 0;
+
+    printf("\nSelected Jobs:\n");
+
+    for(i=0;i<n;i++)
+    {
+        for(j=job[i].deadline-1; j>=0; j--)
+        {
+            if(slot[j]==0)
+            {
+                slot[j] = job[i].id;
+                totalProfit += job[i].profit;
+                printf("Job %d\n",job[i].id);
+                break;
+            }
+        }
+    }
+
+    printf("\nTotal Profit = %d\n",totalProfit);
+    
+    printf("\nName:Dikshya Gautam");
+    printf("\nRoll No: 32'B'");
+
+    return 0;
+}
